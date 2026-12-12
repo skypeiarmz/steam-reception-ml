@@ -72,6 +72,8 @@ Excluded Features
 Reason:
 These features are not available at launch and would introduce target leakage.
 
+An is_free feature was added to distinguish free-to-play games from paid games because the log transformation reduces visibility of this distinction.
+
 ## EDA Findings
 
 Raw Price Distribution: The price variable is heavily right-skewed, with most games concentrated at lower prices and small number of very expensive games, being the outliers. A log transformation was applied to reduce skewness before modelling it.
@@ -81,3 +83,16 @@ Log Price Distribution: Applying a log transformation reduced the impact of extr
 Positive Review Ratio: Most games have high review ratios. A threshold of 0.80 was selected to define a well-recieved game as it represents strong reception while maintaining a balanced class distribution.
 
 Release Year Distribution: Most games in the filtered dataset were released between 2016 and 2025. I kept release year as a feature because game reception may vary across different periods of Steam's growth.
+
+Baseline Comparison: Two baselines were considered:
+
+- Random baseline: 50.6%
+- Majority-class baseline: 55.3%
+
+The initial decision tree achieved 61.8% accuracy, outperforming both baselines.
+
+Test Set (notes): A preliminary decision tree was evaluated on the test set during screening. No modelling decisions after the screening stage will use test-set performance. Model seelction and tuning will use cross-validation on training set only.
+
+Filtering: Games with less than 50 reviews were removed to reduce noise from poorly reviewed or rarely reviewed titles. Results will apply to games that have at least 50 reviews.
+
+Class Imbalance: Class weighting and SMOTE were not used because the target distribution (55.3% vs 44.7%) showed mild imbalance.
