@@ -71,3 +71,13 @@ Excluded Features
 
 Reason:
 These features are not available at launch and would introduce target leakage.
+
+## EDA Findings
+
+Raw Price Distribution: The price variable is heavily right-skewed, with most games concentrated at lower prices and small number of very expensive games, being the outliers. A log transformation was applied to reduce skewness before modelling it.
+
+Log Price Distribution: Applying a log transformation reduced the impact of extreme prices, hence making the values more spread out and the distribution easier for the models to handle.
+
+Positive Review Ratio: Most games have high review ratios. A threshold of 0.80 was selected to define a well-recieved game as it represents strong reception while maintaining a balanced class distribution.
+
+Release Year Distribution: Most games in the filtered dataset were released between 2016 and 2025. I kept release year as a feature because game reception may vary across different periods of Steam's growth.
