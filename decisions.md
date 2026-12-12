@@ -44,3 +44,30 @@ Quick Decision Tree:
 
 Conclusion:
 Steam dataset passed screening criteria and will be retained.
+
+## Feature Engineering
+
+Included Features
+- Log transformed price
+- Release year
+- Release month
+- Number of supported languages
+- Required age
+- Achievement count
+- Platform support
+- Genres
+- Categories
+
+Excluded Features
+- Positive
+- Negative
+- Estimated owners
+- Peak CCU
+- Recommendations
+- Average playtime forever
+- Average playtime two weeks
+- Median playtime forever
+- Median playtime two weeks
+
+Reason:
+These features are not available at launch and would introduce target leakage.
