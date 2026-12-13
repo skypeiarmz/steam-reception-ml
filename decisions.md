@@ -96,3 +96,22 @@ Test Set (notes): A preliminary decision tree was evaluated on the test set duri
 Filtering: Games with less than 50 reviews were removed to reduce noise from poorly reviewed or rarely reviewed titles. Results will apply to games that have at least 50 reviews.
 
 Class Imbalance: Class weighting and SMOTE were not used because the target distribution (55.3% vs 44.7%) showed mild imbalance.
+
+## Baseline Modelling Results
+
+Dummy: 
+Accuracy = 0.501 
+F1 = 0.548 
+AUC = 0.495
+
+Decision Tree
+Accuracy = 0.636 
+F1 = 0.695
+AUC = 0.668
+
+Random Forest 
+Accuracy = 0.677
+F1 = 0.724
+AUC = 0.734
+
+ Random Forest outperformed both the Dummy Classifier and Decision Tree across all metrics. 
