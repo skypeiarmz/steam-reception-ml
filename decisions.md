@@ -114,4 +114,32 @@ Accuracy = 0.677
 F1 = 0.724
 AUC = 0.734
 
- Random Forest outperformed both the Dummy Classifier and Decision Tree across all metrics. 
+ Random Forest outperformed both the Dummy Classifier and Decision Tree across all metrics.
+
+ Random Forest Tuning
+
+ Randomised hyperparameter search was performed using ROC-AUC as the optimisation metric.
+
+  # Random Forest Tuning
+
+ Best parameters:
+
+ - max_depth = 15
+ - max_features = 0.3
+ - min_samples_leaf = 6
+ - n_estimators = 485
+
+ Best ROC-AUC: 0.735
+
+ The tuned model only marginally improved on the default Random Forest(ROC-AUC = 0.734), suggesting the baseline model already provided near optimal performance.
+
+ # SVM Tuning
+
+ Best Parameters:
+
+ - C = 1.329
+ - gamma = 0.071
+
+ Best ROC-AUC: 0.730
+
+ The SVM performed competitively but did not outperform the Random Forest.
