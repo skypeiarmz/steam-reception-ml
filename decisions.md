@@ -143,3 +143,5 @@ AUC = 0.734
  Best ROC-AUC: 0.730
 
  The SVM performed competitively but did not outperform the Random Forest.
+
+ {'accuracy': 0.6810250878334045, 'auc': 0.7367310523986816, 'loss': 0.5959733724594116}
