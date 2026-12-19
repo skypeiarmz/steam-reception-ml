@@ -145,3 +145,49 @@ AUC = 0.734
  The SVM performed competitively but did not outperform the Random Forest.
 
  {'accuracy': 0.6810250878334045, 'auc': 0.7367310523986816, 'loss': 0.5959733724594116}
+
+ ## Neural Network Hyperparameter Tuning
+
+Four neural network configurations were evaluated
+using different hidden-layer sizes, dropout rates
+and learning rates.
+
+### Best Configuration
+
+Experiment 2:
+- Hidden neurons: 64
+- Dropout: 0.4
+- Learning rate: 0.001
+- Epochs completed: 38
+
+### Validation Results
+
+Accuracy: 0.6810
+ROC-AUC: 0.7391
+Loss: 0.5943
+
+### Comparison With Initial Network
+
+Initial AUC: 0.7367
+Tuned AUC: 0.7391
+
+The tuned network achieved a small increase in
+validation AUC.
+
+### Learning Curve Observations
+
+Training loss decreased consistently throughout training.
+
+Validation loss initially decreased but plateaued
+during later epochs.
+
+This suggested possible overfitting, although
+early stopping helped limit unnecessary training.
+
+### Conclusion
+
+Experiment 2 was selected based on its validation AUC.
+
+The improvement was small and was observed on a
+single validation split, so further evaluation is
+needed before drawing broader conclusions.
