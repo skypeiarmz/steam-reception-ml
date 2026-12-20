@@ -191,3 +191,63 @@ Experiment 2 was selected based on its validation AUC.
 The improvement was small and was observed on a
 single validation split, so further evaluation is
 needed before drawing broader conclusions.
+
+## Feature-Set Ablation Results
+
+Three progressively larger feature groups were evaluated
+using the tuned Random Forest.
+
+Five-fold stratified cross-validation was used.
+
+### Experiment 1: Numeric + Binary
+
+Features: 10
+Accuracy: 0.6235
+F1: 0.6898
+ROC-AUC: 0.6643
+
+### Experiment 2: Numeric + Binary + Genres
+
+Features: 22
+Accuracy: 0.6541
+F1: 0.7132
+ROC-AUC: 0.7087
+
+### Experiment 3: All Features
+
+Features: 65
+Accuracy: 0.6758
+F1: 0.7278
+ROC-AUC: 0.7352
+
+### Findings
+
+Adding genre features increased ROC-AUC from
+0.6643 to 0.7087.
+
+Adding category features further increased ROC-AUC
+to 0.7352.
+
+The complete feature set improved ROC-AUC by 0.0709
+compared with the numerical and binary feature set.
+
+### Conclusion
+
+The experiments suggest that genres and categories
+provide additional predictive information beyond
+numerical and binary launch metadata.
+
+The complete feature set achieved the strongest
+performance across all three metrics.
+
+### Limitations
+
+The same tuned Random Forest configuration was
+reused across feature sets.
+
+Hyperparameters were originally selected using
+the complete feature set.
+
+Rare genre and category labels were filtered
+before the train/test split. This preprocessing
+decision should be revisited before final evaluation.
