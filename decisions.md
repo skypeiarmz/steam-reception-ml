@@ -251,3 +251,59 @@ the complete feature set.
 Rare genre and category labels were filtered
 before the train/test split. This preprocessing
 decision should be revisited before final evaluation.
+
+## Error Analysis Results
+
+Cross-validated predictions were generated using
+the tuned Random Forest on the training dataset.
+
+### Overall Results
+
+Total predictions: 24,449
+Incorrect predictions: 7,927
+Error rate: 32.42%
+Accuracy: 67.58%
+
+### Near-Threshold Analysis
+
+Games within 0.05 of the 0.80 threshold:
+- Games: 5,906
+- Error rate: 46.00%
+
+Games further from the threshold:
+- Games: 18,543
+- Error rate: 28.10%
+
+Difference: 17.90 percentage points.
+
+### Findings
+
+The Random Forest made substantially more errors
+for games with review ratios close to 0.80.
+
+The highest error rate occurred in the 0.70–0.80
+interval, where approximately 57.34% of predictions
+were incorrect.
+
+The results suggest that games approaching the
+well-received threshold from below are particularly
+challenging to classify.
+
+### Interpretation
+
+The binary target assigns different labels to games
+with similar review ratios on opposite sides of 0.80.
+
+This may contribute to classification difficulty,
+particularly for borderline games.
+
+### Limitations
+
+The analysis is observational and does not establish
+why individual predictions were incorrect.
+
+Error rates for intervals containing very few games
+should be interpreted cautiously.
+
+The results were obtained from cross-validated
+training predictions rather than the final test set.
