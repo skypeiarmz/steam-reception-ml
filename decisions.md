@@ -307,3 +307,13 @@ should be interpreted cautiously.
 
 The results were obtained from cross-validated
 training predictions rather than the final test set.
+
+## Permutation Feature Importance
+
+Investigate which predictive features contribute most to the tuned
+Random Forest's classification performance.
+
+## Release-Year Robustness Test
+
+Investigate whether the Random Forest's predictive performance
+depends heavily on release-year information.
