@@ -317,3 +317,57 @@ Random Forest's classification performance.
 
 Investigate whether the Random Forest's predictive performance
 depends heavily on release-year information.
+
+## Temporal Robustness Analysis
+
+Investigating whether Random Forest generalises to games released in later years.
+
+Tuned Random Forest was trained on games released up to 2022 and evaluated games released between 2023 and 2025.
+
+The model ended up achieving:
+
+- Accuracy: 0.6955
+- F1 Score: 0.7905
+- ROC-AUC: 0.7004
+
+The chronological ROC-AUC was lower than the previous random split validation ROC-AUC (0.7327)
+
+The model achieved relatively high recall for well-recieved games (0.87), but substantially lower recall for not-well received games (0.36).
+
+The validation set also contained a higher proportion of well received games (66.05%) than the chronological training set (51.80%).
+
+These findings suggest that the model maintains its predictive ability across release periods, despite its performance being weaker under chronological validation.
+
+The difference cannot be attributed solely to temporal effects because the evaluation datasets and class distributions differ.
+
+## Prediction Distribution Findings
+
+The chronological validation set contained 66.05% well-received games and 33.95% not-well received games.
+
+However, Random Forest predicted 79.29% of games as well as recieved and only 20.71% as not well recieved.
+
+This indicates that the model tended to overpredict positive reception during chronological validation.
+
+The result is consistent with the classification report, where recall was considerably higher for well received games (0.87) than for not well received games (0.36).
+
+Although the model maintained some ability to distinguish between the classes, its performance suggests limitations when identifying games that recieve less favourable reviews.
+
+## Final Model Selection
+
+The tuned Random Forest was selected as the primary model for
+final evaluation.
+
+It achieved a cross-validation ROC-AUC of approximately 0.7352,
+compared with 0.7302 for the tuned SVM.
+
+Although the tuned neural network achieved a validation ROC-AUC
+of 0.7391, this result was obtained using a different validation
+procedure and was not directly comparable.
+
+The Random Forest was selected because it demonstrated competitive
+predictive performance and had undergone additional feature ablation,
+permutation importance, error analysis and temporal robustness testing.
+
+The model's limitations, including reduced performance under
+chronological validation and its tendency to overpredict positive
+reception, will be considered when interpreting the final results.
