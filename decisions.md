@@ -371,3 +371,96 @@ permutation importance, error analysis and temporal robustness testing.
 The model's limitations, including reduced performance under
 chronological validation and its tendency to overpredict positive
 reception, will be considered when interpreting the final results.
+
+## Final Evaluation Findings 
+
+The tuned Random Forest achieved the following results on the test set of 6,113 games:
+
+- Accuracy: 0.6833
+- Precision: 0.6832
+- Recall: 0.7964
+- F1-score: 0.7354
+- ROC-AUC: 0.7529
+
+The model showed useful discrimination between well received and not-well received games.
+
+Recall was higher for well received games than for not well received games, indicating that the model was more succesful at idenfiying positive reception.
+
+Final ROC-AUC was higher than the earlier cross validation result of 0.7352 (approximately).
+
+However, the final test results should be interpreted with caution because the test set was examined during preliminary experimentation.
+
+## Final Model Selection
+
+The tuned Random Forest was selected as the primary model for the final evaluation.
+
+The model achieved a cross validation ROC-AUC 0f 0.7352, compared to 0.7302 for the tuned SVM.
+
+Despite the tuned neural network achieving a validation ROC-AUC of 0.7391, it was evaluated using a different validation method and was not directly comparable.
+
+The Random Forest was selected because it demonstrated competitve predictive performance and had undergone feature ablation, permutation importance, error analysis and temporal robustness testing.
+
+## Final Model Evaluation
+
+The selected Random Forest was trained usinf 24,449 observations and evaluated on 6,113 test observations.
+
+Final results:
+
+- Accuracy: 0.6833
+- Precision: 0.6832
+- Recall: 0.7964
+- F1-score: 0.7354
+- ROC-AUC: 0.7529
+
+Confusion matrix:
+
+- True negatives: 1,486
+- False positives: 1,248
+- False negatives: 688
+- True positives: 2,691
+
+The model showed useful discrimination between well received and not well received games.
+
+However, as mentioned prior it produced more false positives than false negatives, indicating that it has more difficulty identifying games that were not well received.
+
+## Feature Importance and Robustness
+
+Permutation importance identified release year as the most important feature, followed by log transformed price and then Steam Cloud support.
+
+Removing release year reduced validation ROC-AUC from 0.7327 to 0.7087.
+
+Chronological validation was conducted by training on games released up to 2022 and evaluating on games released between 2023-2025.
+
+Temporal validation results:
+
+- Accuracy: 0.6955
+- F1-score: 0.7905
+- ROC-AUC: 0.7004
+
+The model demonstrated weaker discrimination under
+chronological validation than under random validation.
+
+## Data Quality and Limitations
+
+The final training feature matrix contained no missing values.
+
+All 55 retained genre and category indicators met the
+1% frequency threshold in the training data.
+
+No obvious post-release variables were identified by
+the feature-name leakage audit.
+
+However, several limitations remain:
+
+- Genre and category frequency filtering was originally
+  performed before the train/test split.
+- The test set was examined during preliminary analysis.
+- The dataset does not guarantee that all recorded metadata
+  reflects information available at each game's launch.
+- The 50-review minimum restricts the population to which
+  the findings are most directly applicable.
+- Chronological validation revealed weaker performance
+  and a tendency to overpredict positive reception.
+
+These limitations should be acknowledged when interpreting
+the project's conclusions.
